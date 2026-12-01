@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free study toolkit for college students: GPA calculator, Pomodoro timer, assignment tracker and flashcards. No sign-up, works offline.">
+  <title>Study Toolkit — Free tools for students</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#" class="logo">Study<span>Toolkit</span></a>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="gpa" role="tab">GPA</button>
+        <button class="tab" data-tab="timer" role="tab">Timer</button>
+        <button class="tab" data-tab="tasks" role="tab">Assignments</button>
+        <button class="tab" data-tab="cards" role="tab">Flashcards</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Your semester, <em>sorted.</em></h1>
+      <p>Four free tools for students. No account, no ads. Your data stays in your browser.</p>
+    </section>
+
+    <!-- GPA CALCULATOR -->
+    <section class="panel active" id="gpa">
+      <div class="panel-head">
+        <h2>GPA calculator</h2>
+        <p>Add your courses, credit hours and letter grades. Uses the standard 4.0 scale.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="course-head">
+            <span>Course</span><span>Credits</span><span>Grade</span><span></span>
+          </div>
+          <div id="courseList"></div>
+          <button class="btn ghost" id="addCourse">+ Add course</button>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Semester GPA</div>
+          <div class="stat-big" id="gpaValue">0.00</div>
+          <div class="stat-sub"><span id="creditTotal">0</span> credit hours</div>
+          <hr>
+          <label class="field">
+            <span>Current cumulative GPA (optional)</span>
+            <input type="number" id="prevGpa" min="0" max="4" step="0.01" placeholder="e.g. 3.25">
+          </label>
+          <label class="field">
+            <span>Credits already completed</span>
+            <input type="number" id="prevCredits" min="0" step="1" placeholder="e.g. 30">
+          </label>
+          <div class="stat-label">New cumulative GPA</div>
+          <div class="stat-mid" id="cumGpa">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POMODORO -->
+    <section class="panel" id="timer">
+      <div class="panel-head">
+        <h2>Focus timer</h2>
+        <p>Pomodoro technique: work in focused blocks with short breaks between them.</p>
+      </div>
+      <div class="card timer-card">
+        <div class="mode-switch">
+          <button class="mode active" data-mode="focus">Focus</button>
+          <button class="mode" data-mode="short">Short break</button>
+          <button class="mode" data-mode="long">Long break</button>
+        </div>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 200 200" class="ring">
+            <circle cx="100" cy="100" r="90" class="ring-bg"/>
+            <circle cx="100" cy="100" r="90" class="ring-fg" id="ringFg"/>
+          </svg>
+          <div class="time" id="timeDisplay">25:00</div>
+        </div>
+        <div class="timer-controls">
+          <button class="btn primary" id="startBtn">Start</button>
+          <button class="btn ghost" id="resetBtn">Reset</button>
+        </div>
+        <div class="session-count">Sessions completed today: <strong id="sessionCount">0</strong></div>
+        <details class="settings">
+          <summary>Timer settings</summary>
+          <div class="settings-grid">
+            <label class="field"><span>Focus (min)</span><input type="number" id="setFocus" min="1" max="120" value="25"></label>
+            <label class="field"><span>Short break (min)</span><input type="number" id="setShort" min="1" max="60" value="5"></label>
+            <label class="field"><span>Long break (min)</span><input type="number" id="setLong" min="1" max="60" value="15"></label>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ASSIGNMENTS -->
+    <section class="panel" id="tasks">
+      <div class="panel-head">
+        <h2>Assignment tracker</h2>
+        <p>Keep due dates in one place. Overdue and due-soon items are highlighted.</p>
+      </div>
+      <div class="card">
+        <form id="taskForm" class="task-form">
+          <input type="text" id="taskName" placeholder="Assignment (e.g. Essay draft)" required>
+          <input type="text" id="taskCourse" placeholder="Course (e.g. ENG 111)">
+          <input type="date" id="taskDue" required>
+          <button class="btn primary" type="submit">Add</button>
+        </form>
+        <div class="filter-row">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="open">To do</button>
+          <button class="chip" data-filter="done">Done</button>
+        </div>
+        <ul id="taskList" class="task-list"></ul>
+        <p class="empty" id="taskEmpty">Nothing here yet. Add your first assignment above.</p>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section class="panel" id="cards">
+      <div class="panel-head">
+        <h2>Flashcards</h2>
+        <p>Make a deck, then click the card to flip it. Mark the ones you know to focus on the rest.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <form id="cardForm" class="card-form">
+            <label class="field"><span>Front (question)</span><textarea id="cardFront" rows="2" required></textarea></label>
+            <label class="field"><span>Back (answer)</span><textarea id="cardBack" rows="2" required></textarea></label>
+            <button class="btn primary" type="submit">Add card</button>
+          </form>
+          <div class="deck-meta"><span id="deckCount">0</span> cards · <span id="knownCount">0</span> known</div>
+          <ul id="deckList" class="deck-list"></ul>
+        </div>
+        <div class="study-area">
+          <div class="flashcard" id="flashcard" tabindex="0">
+            <div class="flash-inner">
+              <div class="flash-face front" id="flashFront">Add some cards to start studying</div>
+              <div class="flash-face back" id="flashBack"></div>
+            </div>
+          </div>
+          <div class="study-controls">
+            <button class="btn ghost" id="prevCard">← Prev</button>
+            <span id="cardPos">0 / 0</span>
+            <button class="btn ghost" id="nextCard">Next →</button>
+          </div>
+          <div class="study-controls">
+            <button class="btn ghost" id="shuffleCards">Shuffle</button>
+            <button class="btn primary" id="knowCard">I know this ✓</button>
+          </div>
+          <label class="toggle"><input type="checkbox" id="hideKnown" checked> Skip cards I know</label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Made for students. Free to use. Your data is stored only in this browser.</p>
+      <button class="link-btn" id="clearAll">Clear all my data</button>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
